@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zafar Academy</title>
+<style>
+:root{--navy:#101d39;--blue:#315ee8;--bg:#f3f6fc;--ink:#18243b;--muted:#68758d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:20px 18px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-weight:800;letter-spacing:.5px;font-size:19px}
+.tag{font-size:11px;background:#1e9b68;padding:6px 9px;border-radius:20px}
+h1{font-size:25px;margin:25px 0 8px}header p{color:#d2dcf0;margin:0;font-size:14px}
+main{max-width:720px;margin:auto;padding:18px}
+.card{background:white;border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 14px #14264a0c}
+h2{font-size:18px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{border:0;border-radius:15px;padding:17px 12px;text-align:left;background:#eaf0ff;color:#2345a4;min-height:100px;cursor:pointer}
+.tile:nth-child(2){background:#e8f8ee;color:#167344}.tile:nth-child(3){background:#fff2df;color:#92520a}.tile:nth-child(4){background:#f1eafe;color:#6334a4}
+.tile b{display:block;font-size:16px;margin:8px 0 4px}.tile span{font-size:12px}
+button,input,select{font:inherit}input,select{width:100%;padding:12px;border:1px solid #d6deeb;border-radius:10px;margin:6px 0 12px;background:white}
+.btn{border:0;background:var(--blue);color:white;padding:12px 16px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
+.btn.secondary{background:#eaf0ff;color:#2345a4}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.hidden{display:none!important}.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#e5eaf4;color:#34415a}
+.item{padding:12px 0;border-bottom:1px solid #edf0f5}.item:last-child{border:0}
+.small{font-size:12px;color:var(--muted)}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#e8f8ee;color:#167344}
+footer{text-align:center;padding:20px;color:#8792a5;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">🎓 ZAFAR ACADEMY</div><span class="tag">TA’LIM PLATFORMASI</span></div>
+ <h1>Bilim bilan kelajagingni yarat!</h1>
+ <p>O‘rgan. Mashq qil. Rivojlan.</p>
+</header>
+<main>
+ <section id="login" class="card">
+  <h2>Shaxsiy kabinetga kirish</h2>
+  <p class="muted">Demo ko‘rinish: hozircha haqiqiy akkauntlar yaratilmagan.</p>
+  <label for="username">Ismingiz</label><input id="username" placeholder="Masalan, Zafar">
+  <label for="role">Foydalanuvchi turi</label>
+  <select id="role"><option value="student">O‘quvchi</option><option value="teacher">O‘qituvchi</option><option value="admin">Admin</option></select>
+  <button class="btn" onclick="login()">Kirish</button>
+  <p class="small">Bu boshlang‘ich demo. Ma’lumotlar himoyalangan serverda saqlanmaydi.</p>
+ </section>
+
+ <section id="dashboard" class="hidden">
+  <div class="card">
+   <div class="row"><div><div class="muted" id="roleName">Shaxsiy kabinet</div><h2 id="welcome" style="margin:5px 0">Xush kelibsiz!</h2></div><button class="btn secondary" style="max-width:105px" onclick="logout()">Chiqish</button></div>
+   <span class="pill" id="rolePill">O‘quvchi</span>
+  </div>
+  <div class="nav">
+   <button onclick="showPanel('home')">Bosh sahifa</button><button onclick="showPanel('lessons')">Darslar</button><button onclick="showPanel('tests')">Testlar</button><button onclick="showPanel('grades')">Kunlik baholar</button><button onclick="showPanel('attendance')">Davomat</button>
+  </div>
+  <section id="home" class="panel">
+   <div class="grid">
+    <button class="tile" onclick="showPanel('lessons')">📚<b>Darslar</b><span>Fanlar va mavzular</span></button>
+    <button class="tile" onclick="showPanel('tests')">📝<b>Testlar</b><span>Bilimingni tekshir</span></button>
+    <button class="tile" onclick="showPanel('grades')">📊<b>Kunlik baholar</b><span>Natijalaring</span></button>
+    <button class="tile" onclick="showPanel('attendance')">📅<b>Davomat</b><span>Darsga qatnashish</span></button>
+   </div>
+   <div class="card"><h2>Platforma haqida</h2><p class="muted">Zafar Academy — darslar, testlar, baholar va davomatni bir joyda ko‘rish uchun ta’lim platformasi.</p></div>
+  </section>
+  <section id="lessons" class="panel hidden"><div class="card"><h2>Darslar</h2><div id="lessonList"><p class="muted">Hozircha dars qo‘shilmagan.</p></div><div id="lessonForm" class="hidden"><label>Yangi dars nomi</label><input id="lessonTitle" placeholder="Masalan, Present Simple"><button class="btn" onclick="addLesson()">Darsni qo‘shish</button></div></div></section>
+  <section id="tests" class="panel hidden"><div class="card"><h2>Testlar</h2><p class="muted">Testlar bo‘limi keyingi bosqichda savollar va avtomatik tekshirish bilan to‘ldiriladi.</p></div></section>
+  <section id="grades" class="panel hidden"><div class="card"><h2>Kunlik baholar</h2><div id="gradeList"><p class="muted">Hozircha baho yo‘q.</p></div><div id="gradeForm" class="hidden"><label>O‘quvchi ismi</label><input id="gradeStudent" placeholder="O‘quvchi ismi"><label>Baho</label><select id="gradeValue"><option>5</option><option>4</option><option>3</option><option>2</option></select><button class="btn" onclick="addGrade()">Bahoni saqlash</button></div></div></section>
+  <section id="attendance" class="panel hidden"><div class="card"><h2>Davomat</h2><div id="attendanceList"><p class="muted">Hozircha davomat belgilanmagan.</p></div><div id="attendanceForm" class="hidden"><label>O‘quvchi ismi</label><input id="attendanceStudent" placeholder="O‘quvchi ismi"><label>Holati</label><select id="attendanceValue"><option>Qatnashdi</option><option>Qatnashmadi</option></select><button class="btn" onclick="addAttendance()">Davomatni saqlash</button></div></div></section>
+ </section>
+</main>
+<footer>© Zafar Academy · Boshlang‘ich demo versiya</footer>
+<script>
+let currentRole='student';
+let lessons=[],grades=[],attendance=[];
+function login(){
+ const name=document.getElementById('username').value.trim();
+ if(!name){alert('Iltimos, ismingizni kiriting.');return}
+ currentRole=document.getElementById('role').value;
+ document.getElementById('login').classList.add('hidden');
+ document.getElementById('dashboard').classList.remove('hidden');
+ document.getElementById('welcome').textContent='Xush kelibsiz, '+name+'!';
+ const names={admin:'Admin',teacher:'O‘qituvchi',student:'O‘quvchi'};
+ document.getElementById('rolePill').textContent=names[currentRole];
+ document.getElementById('roleName').textContent='Shaxsiy kabinet';
+ const canManage=currentRole==='admin'||currentRole==='teacher';
+ ['lessonForm','gradeForm','attendanceForm'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!canManage));
+}
+function logout(){document.getElementById('dashboard').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('username').value=''}
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function addLesson(){let v=document.getElementById('lessonTitle').value.trim();if(!v)return;lessons.push(v);document.getElementById('lessonTitle').value='';render()}
+function addGrade(){let n=document.getElementById('gradeStudent').value.trim(),v=document.getElementById('gradeValue').value;if(!n)return;grades.push({n,v});document.getElementById('gradeStudent').value='';render()}
+function addAttendance(){let n=document.getElementById('attendanceStudent').value.trim(),v=document.getElementById('attendanceValue').value;if(!n)return;attendance.push({n,v});document.getElementById('attendanceStudent').value='';render()}
+function render(){
+ document.getElementById('lessonList').innerHTML=lessons.length?lessons.map(x=>'<div class="item">📘 '+escapeHTML(x)+'</div>').join(''):'<p class="muted">Hozircha dars qo‘shilmagan.</p>';
+ document.getElementById('gradeList').innerHTML=grades.length?grades.map(x=>'<div class="item">'+escapeHTML(x.n)+' — <b>'+x.v+'</b></div>').join(''):'<p class="muted">Hozircha baho yo‘q.</p>';
+ document.getElementById('attendanceList').innerHTML=attendance.length?attendance.map(x=>'<div class="item">'+escapeHTML(x.n)+' — '+escapeHTML(x.v)+'</div>').join(''):'<p class="muted">Hozircha davomat belgilanmagan.</p>';
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
